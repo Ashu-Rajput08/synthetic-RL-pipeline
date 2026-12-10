@@ -1,0 +1,16 @@
+fastapi==0.166.0
+pytest==9.2.0
+starlette==1.10.0
+anyio==4.16.0
+pydantic==2.14.4
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+annotated-doc==0.0.7
+opentelemetry-api==1.46.1
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pygments==2.21.0
+idna==3.21
+annotated-types==0.8.0
+pydantic-core==2.50.5
