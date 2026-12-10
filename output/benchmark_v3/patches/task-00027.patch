@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -189,7 +189,7 @@
+         "wind_actuals_jan_decisions.csv",
+         ["startTime", "generation_mw"],
+         [
+-            {"start_time": row["startTime"], "generation_mw": row["generation"]}
++            {"startTime": row["startTime"], "generation_mw": row["generation"]}
+             for row in payload["actuals"]
+         ],
+     )

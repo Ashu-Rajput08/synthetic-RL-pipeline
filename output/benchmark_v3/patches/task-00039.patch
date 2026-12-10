@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -214,7 +214,7 @@
+     }
+     forecasts_by_start: dict[str, list[dict]] = {}
+     for row in payload["forecasts"]:
+-        forecasts_by_start.setdefault(row["start_time"], []).append(row)
++        forecasts_by_start.setdefault(row["startTime"], []).append(row)
+     grouped: dict[str, list[dict]] = {}
+     for start, actual in actuals_by_start.items():
+         target = datetime.fromisoformat(start.replace("Z", "+00:00"))

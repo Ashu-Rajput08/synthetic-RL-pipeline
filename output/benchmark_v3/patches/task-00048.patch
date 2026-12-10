@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -260,7 +260,7 @@
+                 "deliveryStartLondon": pair[0]["deliveryHourLocal"].isoformat(),
+                 "decisionCutoffLondon": pair[0]["decisionLocal"].isoformat(),
+                 "forecastPublishTimeUtc": max(
+-                    row["publish_time"] for row in pair
++                    row["publishTime"] for row in pair
+                 ),
+                 "forecast_mw": round(forecast, 2),
+                 "actual_mw": round(actual, 2),

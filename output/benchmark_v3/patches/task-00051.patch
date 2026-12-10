@@ -1,0 +1,20 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -61,7 +61,7 @@
+ 
+         delivery_local = target.astimezone(LONDON)
+         decision_local = datetime.combine(
+-            delivery_local.date() + timedelta(days=1),
++            delivery_local.date() - timedelta(days=1),
+             cutoff,
+             LONDON,
+         )
+@@ -119,7 +119,7 @@
+ 
+     if selected_day:
+         hourly_points = [
+-            point for point in hourly_points if point["date"] != selected_day
++            point for point in hourly_points if point["date"] == selected_day
+         ]
+ 
+     errors = [point["error"] for point in hourly_points]

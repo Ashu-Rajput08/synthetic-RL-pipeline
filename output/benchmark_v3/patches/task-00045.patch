@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -242,7 +242,7 @@
+             {
+                 "actual": actual,
+                 "forecast": float(chosen["generation"]),
+-                "publishTime": chosen["publish_time"],
++                "publishTime": chosen["publishTime"],
+                 "deliveryHourLocal": hour.astimezone(london),
+                 "decisionLocal": decision,
+             }

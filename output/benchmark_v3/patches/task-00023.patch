@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -140,7 +140,7 @@
+     metrics = {
+         "maeMw": round(mae, 1) if mae is not None else None,
+         "rmseMw": round(rmse, 1) if rmse is not None else None,
+-        "biasMw": round(bias, 1) if bias is None else None,
++        "biasMw": round(bias, 1) if bias is not None else None,
+         "wapePct": round(wape, 2) if wape is not None else None,
+     }
+     return {

@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -237,7 +237,7 @@
+         ]
+         if not eligible:
+             continue
+-        chosen = max(eligible, key=lambda row: row["publish_time"])
++        chosen = max(eligible, key=lambda row: row["publishTime"])
+         grouped.setdefault(hour_key, []).append(
+             {
+                 "actual": actual,

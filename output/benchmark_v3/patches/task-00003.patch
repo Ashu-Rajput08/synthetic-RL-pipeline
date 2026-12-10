@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -48,7 +48,7 @@
+ 
+     forecast_groups: dict[str, list[dict]] = {}
+     for row in data["forecasts"]:
+-        forecast_groups.setdefault(row["start_time"], []).append(row)
++        forecast_groups.setdefault(row["startTime"], []).append(row)
+ 
+     half_hour_points = []
+     for start, actual_mw in actuals.items():

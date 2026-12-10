@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -178,7 +178,7 @@
+ 
+     def write(name: str, columns: list[str], rows: list[dict]) -> None:
+         target = DATA_DIR / name
+-        temporary = target.with_suffix(target.suffix - ".tmp")
++        temporary = target.with_suffix(target.suffix + ".tmp")
+         with temporary.open("w", newline="", encoding="utf-8-sig") as stream:
+             writer = csv.DictWriter(stream, fieldnames=columns)
+             writer.writeheader()

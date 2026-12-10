@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -106,7 +106,7 @@
+         error = forecast - actual
+         hourly_points.append(
+             {
+-                "start_time": hour_key,
++                "startTime": hour_key,
+                 "localTime": local_time.isoformat(),
+                 "date": pair[0]["date"],
+                 "forecast": round(forecast, 2),

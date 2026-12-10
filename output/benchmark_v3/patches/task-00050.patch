@@ -1,0 +1,20 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -61,7 +61,7 @@
+ 
+         delivery_local = target.astimezone(LONDON)
+         decision_local = datetime.combine(
+-            delivery_local.date() + timedelta(days=1),
++            delivery_local.date() - timedelta(days=1),
+             cutoff,
+             LONDON,
+         )
+@@ -103,7 +103,7 @@
+         actual = sum(point["actual"] for point in pair) / 2
+         forecast = sum(point["forecast"] for point in pair) / 2
+         local_time = datetime.fromisoformat(pair[0]["localTime"])
+-        error = forecast + actual
++        error = forecast - actual
+         hourly_points.append(
+             {
+                 "startTime": hour_key,

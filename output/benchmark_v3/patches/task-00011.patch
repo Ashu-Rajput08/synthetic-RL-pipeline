@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -86,7 +86,7 @@
+                 "date": delivery_local.date().isoformat(),
+                 "forecast": float(chosen["generation"]),
+                 "actual": actual_mw,
+-                "publishTime": chosen["publish_time"],
++                "publishTime": chosen["publishTime"],
+             }
+         )
+ 

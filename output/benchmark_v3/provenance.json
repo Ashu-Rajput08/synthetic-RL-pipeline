@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "generator_version": "2.1.0",
+  "python_version": "3.13.11",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "image_build": {
+    "argv": [
+      "docker",
+      "build",
+      "--pull=false",
+      "-t",
+      "synthetic-rl-eval:local",
+      "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 701B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 96B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 25.06kB done\n#4 DONE 0.0s\n\n#5 [ 1/10] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34\n#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done\n#5 DONE 0.0s\n\n#6 [ 2/10] WORKDIR /workspace\n#6 CACHED\n\n#7 [ 4/10] RUN pip install --no-cache-dir -r requirements.txt\n#7 CACHED\n\n#8 [ 3/10] COPY requirements.txt .\n#8 CACHED\n\n#9 [ 5/10] COPY target_repo/ /workspace/target_repo/\n#9 CACHED\n\n#10 [ 6/10] COPY target_repo/ /backend/\n#10 CACHED\n\n#11 [ 7/10] RUN ln -s /backend /workspace/backend\n#11 CACHED\n\n#12 [ 8/10] COPY pipeline/ /workspace/pipeline/\n#12 DONE 0.0s\n\n#13 [ 9/10] COPY tests/ /workspace/tests_supplied/\n#13 DONE 0.1s\n\n#14 [10/10] COPY pipeline/verification_tests/ /workspace/tests_generated/\n#14 DONE 0.1s\n\n#15 exporting to image\n#15 exporting layers\n#15 exporting layers 0.2s done\n#15 exporting manifest sha256:44033dea86c658879e77fe9ef07ad116d4cd9a75a5a0e28b02460923cdf68d3f 0.0s done\n#15 exporting config sha256:a77a9cfe58cae3bd1495f82c6a2bc05619abbd26864a50d1fd367b90f7555276 0.0s done\n#15 exporting attestation manifest sha256:ef90d16a1465d9540d0d3406512e099f410911b5e308ee8e8a280b4f2f425f85 0.0s done\n#15 exporting manifest list sha256:e83b3acafd2a8b7b4c8ca24061c7537bbd133238da667992867a8668a7a2abcd 0.0s done\n#15 naming to docker.io/library/synthetic-rl-eval:local\n#15 naming to docker.io/library/synthetic-rl-eval:local done\n#15 unpacking to docker.io/library/synthetic-rl-eval:local 0.1s done\n#15 DONE 0.5s\n",
+    "image": "synthetic-rl-eval:local",
+    "image_id": "sha256:e83b3acafd2a8b7b4c8ca24061c7537bbd133238da667992867a8668a7a2abcd",
+    "image_details": {
+      "architecture": "amd64",
+      "os": "linux",
+      "repo_digests": [
+        "synthetic-rl-eval@sha256:e83b3acafd2a8b7b4c8ca24061c7537bbd133238da667992867a8668a7a2abcd"
+      ]
+    },
+    "python_version": "Python 3.11.18"
+  },
+  "image": "synthetic-rl-eval:local",
+  "image_id": "sha256:e83b3acafd2a8b7b4c8ca24061c7537bbd133238da667992867a8668a7a2abcd",
+  "requirements_sha256": "8009db8d97ac40a376a1af1b5f1f0349d2ce4e915748385dcc58c58d55bffd89",
+  "protected_input_sha256": {
+    "target_repo/__init__.py": "c408edd645d9f535adac18cfa9156c2f88b550fa357028484e9d44ef27537444",
+    "target_repo/app.py": "ae6736f13589714656ae316d7f9197b2f0c593aea1d023bc518db0d2536833b6",
+    "target_repo/data/day_ahead_comparison_jan_decisions.csv": "6d6efe99f6e995d415b86d25c3dc9bf6c7f98de2deccce131f5a07b0e3ea642b",
+    "target_repo/data/january_2026.json": "898051afd20abc304148420cf12cd1339b0e85e714e2aaa90f4a30c859c2640f",
+    "target_repo/data/wind_actuals_jan_decisions.csv": "d6bcea2b970daac4cf7bf765e168bb5c435d3e492f539b47a998389da3434c82",
+    "target_repo/data/wind_forecast_history_jan_decisions.csv": "4d9133ab178075d89962f68be9ab64d432a73b79fe9f61469bce0b2efb8a772f",
+    "target_repo/fetch_data.py": "0f88d06784c258689209a147d91db1b05985c436660ede73cea7347876ff1664",
+    "tests/__init__.py": "b2ab2302a5606e7332d54ddf81f748a5fdfc63a01150442a7f06940b25ca9ec0",
+    "tests/test_analysis.py": "6da1db6de68f1c02f9a7dc6093eb95a6a8fd8aed7b77faa19a13ec76b91ec04a"
+  },
+  "test_suites": {
+    "supplied": {
+      "tests/__init__.py": "b2ab2302a5606e7332d54ddf81f748a5fdfc63a01150442a7f06940b25ca9ec0",
+      "tests/test_analysis.py": "6da1db6de68f1c02f9a7dc6093eb95a6a8fd8aed7b77faa19a13ec76b91ec04a"
+    },
+    "generated": {
+      "pipeline/verification_tests/test_backend_contract.py": "8b112c61ee0391f369f53907f0f075e8fd71cf0de20a7ed7426968766b555064",
+      "pipeline/verification_tests/test_fetch_data_contract.py": "67cbfa8b5900a67e0fef0f6e6b2eab665dddaecb07f7a990a06c07c4af7ef26b"
+    }
+  },
+  "reference_run": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=512m",
+      "--env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "synthetic-rl-eval:local",
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-p",
+      "pipeline.pytest_audit",
+      "/workspace/tests_supplied",
+      "/workspace/tests_generated"
+    ],
+    "cwd": "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline",
+    "returncode": 0,
+    "stdout": "..........                                                               [100%]__RL_AUDIT_JSON__{\"collected_nodeids\":[\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\"],\"collection_errors\":[],\"exitstatus\":0,\"internal_errors\":[],\"test_reports\":[{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"teardown\"}]}\n\n10 passed in 0.50s\n",
+    "stderr": "",
+    "audit": {
+      "collected_nodeids": [
+        "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+        "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+        "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+        "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+        "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+      ],
+      "collection_errors": [],
+      "exitstatus": 0,
+      "internal_errors": [],
+      "test_reports": [
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+          "outcome": "passed",
+          "when": "teardown"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+          "outcome": "passed",
+          "when": "setup"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+          "outcome": "passed",
+          "when": "call"
+        },
+        {
+          "detail": "",
+          "exception_type": null,
+          "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+          "outcome": "passed",
+          "when": "teardown"
+        }
+      ]
+    }
+  },
+  "generation_status": "complete",
+  "protected_inputs_unchanged": true,
+  "generated_verification_tests_unchanged": true,
+  "candidate_count": 149,
+  "accepted_count": 52,
+  "rejected_count": 97,
+  "difficulty_counts": {
+    "easy_crash": 41,
+    "medium_silent_logic": 7,
+    "hard_multi_bug_silent": 4
+  }
+}

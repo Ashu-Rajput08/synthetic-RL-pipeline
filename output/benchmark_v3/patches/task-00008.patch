@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -82,7 +82,7 @@
+             {
+                 "startTime": start,
+                 "hour": hour_key,
+-                "local_time": hour.astimezone(LONDON).isoformat(),
++                "localTime": hour.astimezone(LONDON).isoformat(),
+                 "date": delivery_local.date().isoformat(),
+                 "forecast": float(chosen["generation"]),
+                 "actual": actual_mw,

@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -253,7 +253,7 @@
+             continue
+         actual = sum(row["actual"] for row in pair) / 2
+         forecast = sum(row["forecast"] for row in pair) / 2
+-        error = forecast + actual
++        error = forecast - actual
+         comparison.append(
+             {
+                 "deliveryStartUtc": hour_key,

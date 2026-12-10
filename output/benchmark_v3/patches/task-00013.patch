@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -102,7 +102,7 @@
+ 
+         actual = sum(point["actual"] for point in pair) / 2
+         forecast = sum(point["forecast"] for point in pair) / 2
+-        local_time = datetime.fromisoformat(pair[0]["local_time"])
++        local_time = datetime.fromisoformat(pair[0]["localTime"])
+         error = forecast - actual
+         hourly_points.append(
+             {

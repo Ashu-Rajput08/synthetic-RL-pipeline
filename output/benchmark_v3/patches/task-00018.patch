@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -113,7 +113,7 @@
+                 "actual": round(actual, 2),
+                 "error": round(error, 2),
+                 "absError": round(abs(error), 2),
+-                "publishTime": max(point["publish_time"] for point in pair),
++                "publishTime": max(point["publishTime"] for point in pair),
+             }
+         )
+ 

@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -70,7 +70,7 @@
+             row
+             for row in forecast_rows
+             if datetime.fromisoformat(
+-                row["publish_time"].replace("Z", "+00:00")
++                row["publishTime"].replace("Z", "+00:00")
+             )
+             <= decision_utc
+         ]

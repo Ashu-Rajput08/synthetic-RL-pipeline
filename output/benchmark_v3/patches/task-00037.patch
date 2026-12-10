@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -209,7 +209,7 @@
+     # Reproduce the application's default 11:00 London day-ahead selection.
+     london = ZoneInfo("Europe/London")
+     actuals_by_start = {
+-        row["start_time"]: float(row["generation"])
++        row["startTime"]: float(row["generation"])
+         for row in payload["actuals"]
+     }
+     forecasts_by_start: dict[str, list[dict]] = {}

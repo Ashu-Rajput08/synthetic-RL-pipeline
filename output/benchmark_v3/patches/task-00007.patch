@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -77,7 +77,7 @@
+         if not eligible:
+             continue
+ 
+-        chosen = max(eligible, key=lambda row: row["publish_time"])
++        chosen = max(eligible, key=lambda row: row["publishTime"])
+         half_hour_points.append(
+             {
+                 "startTime": start,

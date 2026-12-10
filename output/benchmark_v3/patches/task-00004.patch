@@ -1,0 +1,11 @@
+--- a/target_repo/app.py
++++ b/target_repo/app.py
+@@ -61,7 +61,7 @@
+ 
+         delivery_local = target.astimezone(LONDON)
+         decision_local = datetime.combine(
+-            delivery_local.date() + timedelta(days=1),
++            delivery_local.date() - timedelta(days=1),
+             cutoff,
+             LONDON,
+         )

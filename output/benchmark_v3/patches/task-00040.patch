@@ -1,0 +1,11 @@
+--- a/target_repo/fetch_data.py
++++ b/target_repo/fetch_data.py
+@@ -231,7 +231,7 @@
+             row
+             for row in forecasts_by_start.get(hour_key, [])
+             if datetime.fromisoformat(
+-                row["publish_time"].replace("Z", "+00:00")
++                row["publishTime"].replace("Z", "+00:00")
+             )
+             <= decision_utc
+         ]
