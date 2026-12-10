@@ -1,0 +1,1263 @@
+{
+  "task_id": "task-00002",
+  "candidate_id": "cand-f998c2b119302b01a854",
+  "verification": {
+    "supplied_suite": {
+      "files": {
+        "tests/__init__.py": "b2ab2302a5606e7332d54ddf81f748a5fdfc63a01150442a7f06940b25ca9ec0",
+        "tests/test_analysis.py": "6da1db6de68f1c02f9a7dc6093eb95a6a8fd8aed7b77faa19a13ec76b91ec04a"
+      },
+      "nodeids": [
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+        "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+      ]
+    },
+    "generated_suite": {
+      "files": {
+        "pipeline/verification_tests/test_backend_contract.py": "8b112c61ee0391f369f53907f0f075e8fd71cf0de20a7ed7426968766b555064",
+        "pipeline/verification_tests/test_fetch_data_contract.py": "67cbfa8b5900a67e0fef0f6e6b2eab665dddaecb07f7a990a06c07c4af7ef26b"
+      },
+      "nodeids": [
+        "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+        "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+        "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+        "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+        "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload"
+      ]
+    },
+    "broken": {
+      "run": {
+        "argv": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=512m",
+          "--env",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "-v",
+          "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline\\output\\benchmark_v3\\candidates\\cand-f998c2b119302b01a854\\broken_app.py:/backend/app.py:ro",
+          "-v",
+          "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline\\output\\benchmark_v3\\candidates\\cand-f998c2b119302b01a854\\broken_app.py:/workspace/target_repo/app.py:ro",
+          "synthetic-rl-eval:local",
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "pipeline.pytest_audit",
+          "/workspace/tests_supplied",
+          "/workspace/tests_generated"
+        ],
+        "cwd": "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline",
+        "returncode": 1,
+        "stdout": ".FFFFFF...                                                               [100%]__RL_AUDIT_JSON__{\"collected_nodeids\":[\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\"],\"collection_errors\":[],\"exitstatus\":1,\"internal_errors\":[],\"test_reports\":[{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_comparison_csv_matches_default_api_analysis>\\n\\n    def test_comparison_csv_matches_default_api_analysis(self) -> None:\\n        csv_file = (\\n            ROOT\\n            / \\\"backend\\\"\\n            / \\\"data\\\"\\n            / \\\"day_ahead_comparison_jan_decisions.csv\\\"\\n        )\\n        with csv_file.open(encoding=\\\"utf-8-sig\\\", newline=\\\"\\\") as stream:\\n            rows = list(csv.DictReader(stream))\\n    \\n>       api_points = backend_app.analyze()[\\\"points\\\"]\\n                     ^^^^^^^^^^^^^^^^^^^^^\\n\\ntests_supplied/test_analysis.py:82: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\nbackend/app.py:47: in analyze\\n    actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\n.0 = <list_iterator object at 0x7e99066e0d00>\\n\\n>   actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n                                       ^^^^^^^^^^^^^\\nE   KeyError: 'output'\\n\\nbackend/app.py:47: KeyError\",\"exception_type\":\"KeyError\",\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"failed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_cutoff_selects_a_forecast_published_by_that_time>\\n\\n    def test_cutoff_selects_a_forecast_published_by_that_time(self) -> None:\\n>       result = backend_app.analyze(time(11, 0), \\\"2026-01-03\\\")\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\ntests_supplied/test_analysis.py:44: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\nbackend/app.py:47: in analyze\\n    actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\n.0 = <list_iterator object at 0x7e99068ec730>\\n\\n>   actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n                                       ^^^^^^^^^^^^^\\nE   KeyError: 'output'\\n\\nbackend/app.py:47: KeyError\",\"exception_type\":\"KeyError\",\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"failed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_daily_metrics_are_calculated_from_returned_points>\\n\\n    def test_daily_metrics_are_calculated_from_returned_points(self) -> None:\\n>       result = backend_app.analyze(time(11, 0), \\\"2026-01-05\\\")\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n\\ntests_supplied/test_analysis.py:55: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\nbackend/app.py:47: in analyze\\n    actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\n.0 = <list_iterator object at 0x7e99076c5000>\\n\\n>   actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n                                       ^^^^^^^^^^^^^\\nE   KeyError: 'output'\\n\\nbackend/app.py:47: KeyError\",\"exception_type\":\"KeyError\",\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"failed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_every_delivery_day_has_24_hourly_matches>\\n\\n    def test_every_delivery_day_has_24_hourly_matches(self) -> None:\\n>       result = backend_app.analyze()\\n                 ^^^^^^^^^^^^^^^^^^^^^\\n\\ntests_supplied/test_analysis.py:35: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\nbackend/app.py:47: in analyze\\n    actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\n.0 = <list_iterator object at 0x7e99076c4940>\\n\\n>   actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n                                       ^^^^^^^^^^^^^\\nE   KeyError: 'output'\\n\\nbackend/app.py:47: KeyError\",\"exception_type\":\"KeyError\",\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"failed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990525dd10>\\n\\n    def test_analysis_includes_forecast_published_exactly_at_london_cutoff(monkeypatch):\\n        monkeypatch.setattr(app, \\\"read_data\\\", sample_data)\\n>       result = app.analyze(time(11, 0))\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\\n\\ntests_generated/test_backend_contract.py:23: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\nbackend/app.py:47: in analyze\\n    actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\n.0 = <list_iterator object at 0x7e99067f7d30>\\n\\n>   actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n                                       ^^^^^^^^^^^^^\\nE   KeyError: 'output'\\n\\nbackend/app.py:47: KeyError\",\"exception_type\":\"KeyError\",\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"failed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990554c310>\\n\\n    def test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour(monkeypatch):\\n        data = sample_data()\\n        data[\\\"forecasts\\\"] = [\\n            {\\\"startTime\\\": \\\"2026-01-02T00:00:00Z\\\", \\\"publishTime\\\": \\\"2026-01-01T11:01:00Z\\\", \\\"generation\\\": 90}\\n        ]\\n        monkeypatch.setattr(app, \\\"read_data\\\", lambda: data)\\n>       result = app.analyze(time(11, 0))\\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\\n\\ntests_generated/test_backend_contract.py:37: \\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\nbackend/app.py:47: in analyze\\n    actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \\n\\n.0 = <list_iterator object at 0x7e99068490c0>\\n\\n>   actuals = {row[\\\"startTime\\\"]: float(row[\\\"output\\\"]) for row in data[\\\"actuals\\\"]}\\n                                       ^^^^^^^^^^^^^\\nE   KeyError: 'output'\\n\\nbackend/app.py:47: KeyError\",\"exception_type\":\"KeyError\",\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"failed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"teardown\"}]}\n\n=================================== FAILURES ===================================\n____ AnalysisPipelineTests.test_comparison_csv_matches_default_api_analysis ____\n\nself = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_comparison_csv_matches_default_api_analysis>\n\n    def test_comparison_csv_matches_default_api_analysis(self) -> None:\n        csv_file = (\n            ROOT\n            / \"backend\"\n            / \"data\"\n            / \"day_ahead_comparison_jan_decisions.csv\"\n        )\n        with csv_file.open(encoding=\"utf-8-sig\", newline=\"\") as stream:\n            rows = list(csv.DictReader(stream))\n    \n>       api_points = backend_app.analyze()[\"points\"]\n                     ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:82: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99066e0d00>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError\n_ AnalysisPipelineTests.test_cutoff_selects_a_forecast_published_by_that_time __\n\nself = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_cutoff_selects_a_forecast_published_by_that_time>\n\n    def test_cutoff_selects_a_forecast_published_by_that_time(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-03\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068ec730>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError\n_ AnalysisPipelineTests.test_daily_metrics_are_calculated_from_returned_points _\n\nself = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_daily_metrics_are_calculated_from_returned_points>\n\n    def test_daily_metrics_are_calculated_from_returned_points(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-05\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:55: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c5000>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError\n_____ AnalysisPipelineTests.test_every_delivery_day_has_24_hourly_matches ______\n\nself = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_every_delivery_day_has_24_hourly_matches>\n\n    def test_every_delivery_day_has_24_hourly_matches(self) -> None:\n>       result = backend_app.analyze()\n                 ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:35: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c4940>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError\n______ test_analysis_includes_forecast_published_exactly_at_london_cutoff ______\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990525dd10>\n\n    def test_analysis_includes_forecast_published_exactly_at_london_cutoff(monkeypatch):\n        monkeypatch.setattr(app, \"read_data\", sample_data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:23: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99067f7d30>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError\n_______ test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour _______\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990554c310>\n\n    def test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour(monkeypatch):\n        data = sample_data()\n        data[\"forecasts\"] = [\n            {\"startTime\": \"2026-01-02T00:00:00Z\", \"publishTime\": \"2026-01-01T11:01:00Z\", \"generation\": 90}\n        ]\n        monkeypatch.setattr(app, \"read_data\", lambda: data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068490c0>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError\n=========================== short test summary info ============================\nFAILED tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\nFAILED tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\nFAILED tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\nFAILED tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\nFAILED tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\nFAILED tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\n6 failed, 4 passed in 0.41s\n",
+        "stderr": "",
+        "audit": {
+          "collected_nodeids": [
+            "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+          ],
+          "collection_errors": [],
+          "exitstatus": 1,
+          "internal_errors": [],
+          "test_reports": [
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_comparison_csv_matches_default_api_analysis>\n\n    def test_comparison_csv_matches_default_api_analysis(self) -> None:\n        csv_file = (\n            ROOT\n            / \"backend\"\n            / \"data\"\n            / \"day_ahead_comparison_jan_decisions.csv\"\n        )\n        with csv_file.open(encoding=\"utf-8-sig\", newline=\"\") as stream:\n            rows = list(csv.DictReader(stream))\n    \n>       api_points = backend_app.analyze()[\"points\"]\n                     ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:82: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99066e0d00>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+              "exception_type": "KeyError",
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_cutoff_selects_a_forecast_published_by_that_time>\n\n    def test_cutoff_selects_a_forecast_published_by_that_time(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-03\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068ec730>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+              "exception_type": "KeyError",
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_daily_metrics_are_calculated_from_returned_points>\n\n    def test_daily_metrics_are_calculated_from_returned_points(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-05\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:55: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c5000>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+              "exception_type": "KeyError",
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_every_delivery_day_has_24_hourly_matches>\n\n    def test_every_delivery_day_has_24_hourly_matches(self) -> None:\n>       result = backend_app.analyze()\n                 ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:35: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c4940>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+              "exception_type": "KeyError",
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990525dd10>\n\n    def test_analysis_includes_forecast_published_exactly_at_london_cutoff(monkeypatch):\n        monkeypatch.setattr(app, \"read_data\", sample_data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:23: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99067f7d30>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+              "exception_type": "KeyError",
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990554c310>\n\n    def test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour(monkeypatch):\n        data = sample_data()\n        data[\"forecasts\"] = [\n            {\"startTime\": \"2026-01-02T00:00:00Z\", \"publishTime\": \"2026-01-01T11:01:00Z\", \"generation\": 90}\n        ]\n        monkeypatch.setattr(app, \"read_data\", lambda: data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068490c0>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+              "exception_type": "KeyError",
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+              "outcome": "failed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+              "outcome": "passed",
+              "when": "teardown"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "clean_collection": true,
+        "protocol_error": null,
+        "collection_errors": [],
+        "internal_errors": [],
+        "setup_errors": [],
+        "collected_nodeids": [
+          "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+          "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+          "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+        ],
+        "failed_call_nodeids": [
+          "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+        ],
+        "relevant_failure_nodeids": [
+          "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+        ],
+        "all_failures_relevant": true,
+        "failure_types": [
+          "KeyError"
+        ],
+        "test_reports": [
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_comparison_csv_matches_default_api_analysis>\n\n    def test_comparison_csv_matches_default_api_analysis(self) -> None:\n        csv_file = (\n            ROOT\n            / \"backend\"\n            / \"data\"\n            / \"day_ahead_comparison_jan_decisions.csv\"\n        )\n        with csv_file.open(encoding=\"utf-8-sig\", newline=\"\") as stream:\n            rows = list(csv.DictReader(stream))\n    \n>       api_points = backend_app.analyze()[\"points\"]\n                     ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:82: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99066e0d00>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_cutoff_selects_a_forecast_published_by_that_time>\n\n    def test_cutoff_selects_a_forecast_published_by_that_time(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-03\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068ec730>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_daily_metrics_are_calculated_from_returned_points>\n\n    def test_daily_metrics_are_calculated_from_returned_points(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-05\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:55: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c5000>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_every_delivery_day_has_24_hourly_matches>\n\n    def test_every_delivery_day_has_24_hourly_matches(self) -> None:\n>       result = backend_app.analyze()\n                 ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:35: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c4940>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990525dd10>\n\n    def test_analysis_includes_forecast_published_exactly_at_london_cutoff(monkeypatch):\n        monkeypatch.setattr(app, \"read_data\", sample_data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:23: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99067f7d30>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990554c310>\n\n    def test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour(monkeypatch):\n        data = sample_data()\n        data[\"forecasts\"] = [\n            {\"startTime\": \"2026-01-02T00:00:00Z\", \"publishTime\": \"2026-01-01T11:01:00Z\", \"generation\": 90}\n        ]\n        monkeypatch.setattr(app, \"read_data\", lambda: data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068490c0>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "teardown"
+          }
+        ]
+      },
+      "suite_outcomes": {
+        "supplied_suite": [
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_comparison_csv_matches_default_api_analysis>\n\n    def test_comparison_csv_matches_default_api_analysis(self) -> None:\n        csv_file = (\n            ROOT\n            / \"backend\"\n            / \"data\"\n            / \"day_ahead_comparison_jan_decisions.csv\"\n        )\n        with csv_file.open(encoding=\"utf-8-sig\", newline=\"\") as stream:\n            rows = list(csv.DictReader(stream))\n    \n>       api_points = backend_app.analyze()[\"points\"]\n                     ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:82: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99066e0d00>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_cutoff_selects_a_forecast_published_by_that_time>\n\n    def test_cutoff_selects_a_forecast_published_by_that_time(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-03\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068ec730>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_daily_metrics_are_calculated_from_returned_points>\n\n    def test_daily_metrics_are_calculated_from_returned_points(self) -> None:\n>       result = backend_app.analyze(time(11, 0), \"2026-01-05\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:55: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c5000>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "self = <tests_supplied.test_analysis.AnalysisPipelineTests testMethod=test_every_delivery_day_has_24_hourly_matches>\n\n    def test_every_delivery_day_has_24_hourly_matches(self) -> None:\n>       result = backend_app.analyze()\n                 ^^^^^^^^^^^^^^^^^^^^^\n\ntests_supplied/test_analysis.py:35: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99076c4940>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "teardown"
+          }
+        ],
+        "generated_suite": [
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990525dd10>\n\n    def test_analysis_includes_forecast_published_exactly_at_london_cutoff(monkeypatch):\n        monkeypatch.setattr(app, \"read_data\", sample_data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:23: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99067f7d30>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e990554c310>\n\n    def test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour(monkeypatch):\n        data = sample_data()\n        data[\"forecasts\"] = [\n            {\"startTime\": \"2026-01-02T00:00:00Z\", \"publishTime\": \"2026-01-01T11:01:00Z\", \"generation\": 90}\n        ]\n        monkeypatch.setattr(app, \"read_data\", lambda: data)\n>       result = app.analyze(time(11, 0))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests_generated/test_backend_contract.py:37: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nbackend/app.py:47: in analyze\n    actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n.0 = <list_iterator object at 0x7e99068490c0>\n\n>   actuals = {row[\"startTime\"]: float(row[\"output\"]) for row in data[\"actuals\"]}\n                                       ^^^^^^^^^^^^^\nE   KeyError: 'output'\n\nbackend/app.py:47: KeyError",
+            "exception_type": "KeyError",
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "failed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "teardown"
+          }
+        ]
+      }
+    },
+    "golden": {
+      "run": {
+        "argv": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=512m",
+          "--env",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "-v",
+          "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline\\output\\benchmark_v3\\candidates\\cand-f998c2b119302b01a854\\golden_app.py:/backend/app.py:ro",
+          "-v",
+          "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline\\output\\benchmark_v3\\candidates\\cand-f998c2b119302b01a854\\golden_app.py:/workspace/target_repo/app.py:ro",
+          "synthetic-rl-eval:local",
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-p",
+          "pipeline.pytest_audit",
+          "/workspace/tests_supplied",
+          "/workspace/tests_generated"
+        ],
+        "cwd": "C:\\Users\\Lenovo\\Downloads\\synthetic-rl-pipeline",
+        "returncode": 0,
+        "stdout": "..........                                                               [100%]__RL_AUDIT_JSON__{\"collected_nodeids\":[\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\"],\"collection_errors\":[],\"exitstatus\":0,\"internal_errors\":[],\"test_reports\":[{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after\",\"outcome\":\"passed\",\"when\":\"teardown\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"setup\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"call\"},{\"detail\":\"\",\"exception_type\":null,\"nodeid\":\"tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison\",\"outcome\":\"passed\",\"when\":\"teardown\"}]}\n\n10 passed in 0.49s\n",
+        "stderr": "",
+        "audit": {
+          "collected_nodeids": [
+            "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+          ],
+          "collection_errors": [],
+          "exitstatus": 0,
+          "internal_errors": [],
+          "test_reports": [
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+              "outcome": "passed",
+              "when": "teardown"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+              "outcome": "passed",
+              "when": "setup"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+              "outcome": "passed",
+              "when": "call"
+            },
+            {
+              "detail": "",
+              "exception_type": null,
+              "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+              "outcome": "passed",
+              "when": "teardown"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "clean_collection": true,
+        "protocol_error": null,
+        "collection_errors": [],
+        "internal_errors": [],
+        "setup_errors": [],
+        "collected_nodeids": [
+          "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+          "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+          "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+          "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+          "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+          "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches"
+        ],
+        "failed_call_nodeids": [],
+        "relevant_failure_nodeids": [],
+        "all_failures_relevant": true,
+        "failure_types": [],
+        "test_reports": [
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_actual_and_forecast_target_cadence",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_comparison_csv_matches_default_api_analysis",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_cutoff_selects_a_forecast_published_by_that_time",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_daily_metrics_are_calculated_from_returned_points",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_supplied/test_analysis.py::AnalysisPipelineTests::test_every_delivery_day_has_24_hourly_matches",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_includes_forecast_published_exactly_at_london_cutoff",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_backend_contract.py::test_analysis_excludes_forecast_after_cutoff_and_incomplete_hour",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_unwraps_data_payload",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_request_json_retries_temporary_http_error_with_retry_after",
+            "outcome": "passed",
+            "when": "teardown"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "setup"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "call"
+          },
+          {
+            "detail": "",
+            "exception_type": null,
+            "nodeid": "tests_generated/test_fetch_data_contract.py::test_export_csvs_writes_matching_hourly_comparison",
+            "outcome": "passed",
+            "when": "teardown"
+          }
+        ]
+      }
+    },
+    "ablation": []
+  }
+}
