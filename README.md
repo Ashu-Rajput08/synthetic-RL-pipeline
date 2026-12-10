@@ -23,7 +23,6 @@ output/benchmark_v3/
   provenance.json
   patches/
   harnesses/
-  candidates/
 ```
 
 `candidate_id` is a content-derived stable identifier. `task_id` is assigned sequentially only after a candidate passes every gate. Rejected candidates retain their source and exact reason; candidates that reach pytest also retain the structured test outcomes and actual Docker argv. Multi-mutation candidates are evaluated only after both singleton ablations independently fail relevant tests. The combined run must collect the same tests, fail on the union of distinct relevant test failures, and pass after the golden patch is applied.
